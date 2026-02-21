@@ -6,16 +6,16 @@
 #include <stdlib.h>
 #include <utility>
 
-#include "BoundaryMesh.hpp"
+//#include "BoundaryMesh.hpp"
 #include "abstract_bem_space.hpp"
-#include "buildK.hpp"
-#include "buildM.hpp"
-#include "buildV.hpp"
-#include "buildW.hpp"
+//#include "buildK.hpp"
+//#include "buildM.hpp"
+//#include "buildV.hpp"
+//#include "buildW.hpp"
 #include "continuous_space.hpp"
 #include "dirichlet.hpp"
 #include "discontinuous_space.hpp"
-#include "doubleLayerPotential.hpp"
+//#include "doubleLayerPotential.hpp"
 #include "double_layer.hpp"
 #include "hypersingular.hpp"
 #include "integral_gauss.hpp"
@@ -26,7 +26,7 @@
 #include "parametrized_mesh.hpp"
 #include "parametrized_polynomial.hpp"
 #include "parametrized_semi_circle.hpp"
-#include "singleLayerPotential.hpp"
+//#include "singleLayerPotential.hpp"
 #include "single_layer.hpp"
 #include "gtest/gtest.h"
 #include <Eigen/Dense>
@@ -539,7 +539,7 @@ TEST(SingleLayer_1, DISABLED_PanelOrientedAssembly) {
   EXPECT_EQ(8, galerkin.rows());
 }
 
-TEST(SingleLayer_0, CppHilbertComparison) {
+/* TEST(SingleLayer_0, CppHilbertComparison) {
   using PanelVector = parametricbem2d::PanelVector;
   // Corner points for the polygon
   Eigen::RowVectorXd x1(2);
@@ -592,7 +592,7 @@ TEST(SingleLayer_0, CppHilbertComparison) {
   // std::cout << "Galerkin new" << std::endl << galerkinnew << std::endl;
   std::cout << (galerkinold - galerkinnew).norm() << std::endl;
   EXPECT_NEAR((galerkinold - galerkinnew).norm(), 0, eps);
-}
+} */
 
 TEST(DoubleLayer_1_0, DISABLED_PanelOrientedAssembly) {
   using PanelVector = parametricbem2d::PanelVector;
@@ -636,7 +636,7 @@ TEST(DoubleLayer_1_0, DISABLED_PanelOrientedAssembly) {
   EXPECT_EQ(numpanels, galerkin.rows());
 }
 
-TEST(DoubleLayer_1_0, CppHilbertComparison) {
+/* TEST(DoubleLayer_1_0, CppHilbertComparison) {
   using PanelVector = parametricbem2d::PanelVector;
   // Corner points for the polygon
   Eigen::RowVectorXd x1(2);
@@ -689,7 +689,7 @@ TEST(DoubleLayer_1_0, CppHilbertComparison) {
   // Finding error using matrix norm
   std::cout << (galerkinold - galerkin).norm() << std::endl;
   EXPECT_NEAR((galerkinold - galerkin).norm(), 0, eps);
-}
+} */
 
 TEST(DoubleLayer_0_0, DISABLED_PanelOrientedAssembly) {
   using PanelVector = parametricbem2d::PanelVector;
@@ -733,7 +733,7 @@ TEST(DoubleLayer_0_0, DISABLED_PanelOrientedAssembly) {
   EXPECT_EQ(numpanels, galerkin.rows());
 }
 
-TEST(DoubleLayer_0_0, CppHilbertComparison) {
+/* TEST(DoubleLayer_0_0, CppHilbertComparison) {
   using PanelVector = parametricbem2d::PanelVector;
   // Corner points for the polygon
   Eigen::RowVectorXd x1(2);
@@ -786,7 +786,7 @@ TEST(DoubleLayer_0_0, CppHilbertComparison) {
   std::cout << (galerkinold - galerkin).norm() << std::endl;
   // Finding error using matrix norm
   EXPECT_NEAR((galerkinold - galerkin).norm(), 0, eps);
-}
+} */
 
 TEST(AbstractParametrizedCurve, DistanceTo) {
   Eigen::Vector2d center;
@@ -866,7 +866,7 @@ TEST(Hypersingular_1, DISABLED_PanelOrientedAssembly) {
   EXPECT_EQ(numpanels, galerkin.rows());
 }
 
-TEST(Hypersingular_1, CppHilbertComparison) {
+/* TEST(Hypersingular_1, CppHilbertComparison) {
   using PanelVector = parametricbem2d::PanelVector;
   // Corner points for the polygon
   Eigen::RowVectorXd x1(2);
@@ -1077,7 +1077,7 @@ TEST(MassMatrix01, CppHilbertComparison) {
   Eigen::MatrixXd fullmass = massold * Eigen::MatrixXd::Identity(4, 4);
   // Finding error using matrix norm
   EXPECT_NEAR((fullmass - massnew).norm(), 0, eps);
-}
+} */
 
 TEST(ADNUMCSE_1_9, DirectFirstKind) {
   // Solving the Dirichlet BVP given in problem 1.9 in ADNUMCSE problems
@@ -1650,7 +1650,7 @@ TEST(Potential, DoubleLayer_1) {
   std::cout << "error: " << fabs(u - u_ex) << std::endl;
 }
 
-TEST(StableEvaluationOfIntegrands, DISABLED_SingleLayer) {
+/* TEST(StableEvaluationOfIntegrands, DISABLED_SingleLayer) {
   // Checking stable evaluation by using two very close but disjoint panels
   using PanelVector = parametricbem2d::PanelVector;
   double eps = 0.00367;
@@ -1680,9 +1680,9 @@ TEST(StableEvaluationOfIntegrands, DISABLED_SingleLayer) {
   std::cout << "stable evaluation: " << new_lib << std::endl;
   std::cout << "error: " << fabs(old_lib - new_lib(0, 0)) << std::endl;
   // EXPECT_NEAR((sol_old - solnew).norm(), 0, eps);
-}
+} */
 
-TEST(StableEvaluationOfIntegrands, DISABLED_DoubleLayer) {
+/* TEST(StableEvaluationOfIntegrands, DISABLED_DoubleLayer) {
   // Checking stable evaluation by using two very close but disjoint panels
   using PanelVector = parametricbem2d::PanelVector;
   double eps = 0.005;
@@ -1717,7 +1717,7 @@ TEST(StableEvaluationOfIntegrands, DISABLED_DoubleLayer) {
             << std::min(fabs(new_lib(1) - i0 + i1), fabs(new_lib(0) - i0 - i1))
             << std::endl;
   // EXPECT_NEAR((sol_old - solnew).norm(), 0, eps);
-}
+} */
 
 int main(int argc, char **argv) {
   srand(time(NULL));

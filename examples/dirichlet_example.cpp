@@ -6,7 +6,7 @@
 #include <limits>
 #include <string>
 
-#include "1_9_a.cpp"
+//#include "1_9_a.cpp"
 #include "dirichlet.hpp"
 #include "double_layer.hpp"
 #include "parametrized_circular_arc.hpp"
